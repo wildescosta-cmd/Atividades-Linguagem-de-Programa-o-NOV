@@ -4,42 +4,60 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Painel do professor</title>
-  <style>
-    /* Estilização do Título principal */
-    h1 {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--fg);
-      margin: 0.5em 0 1em 0;
-      letter-spacing: -0.02em;
-    }
+ <style>
+  :root {
+    --fg: #1a1a1a;
+    --ac: #1a73e8;
+    --mut: #666;
+  }
 
-    /* Estilização específica do Botão "Entrar com Google" */
-    #entrar {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background-color: var(--ac);
-      color: #ffffff;
-      font-size: 0.95rem;
-      font-weight: 600;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.1s ease;
-    }
+  body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 24px;
+    color: var(--fg);
+  }
 
-    #entrar:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-    }
+  main { max-width: 900px; margin: 0 auto; }
+  .mut { color: var(--mut); }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-top: 12px; }
+  .resp { margin: 8px 0; }
 
-    #entrar:active {
-      transform: translateY(0);
-    }
-  </style>
+  /* Estilização do Título principal */
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--fg);
+    margin: 0.5em 0 1em 0;
+    letter-spacing: -0.02em;
+  }
+
+  /* Estilização específica do Botão "Entrar com Google" */
+  #entrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--ac);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+  }
+
+  #entrar:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  #entrar:active {
+    transform: translateY(0);
+  }
+</style>
 </head>
 <body><main>
 <h1>Painel do professor</h1>
