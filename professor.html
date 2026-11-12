@@ -83,7 +83,36 @@ const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
 let dados = [];
+function baixarPDF(d) {
+  const r = d.r || {};
+  const esc = t => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+  let corpo = "<h1>" + esc(d.nome || "(sem nome)") + "</h1>" +
+              "<p class='info'>Turma: " + esc(d.turma || "sem turma") + "</p>";
+
+  B.forEach((b, i) => b.q.forEach((q, j) => {
+    const a = r["b" + (i + 1) + "q" + (j + 1)];
+    if (!a) return;
+    corpo += "<div class='q'><b>B" + (i + 1) + "." + (j + 1) + " " + esc(q) + "</b><p>" + esc(a) + "</p></div>";
+  }));
+
+  const w = window.open("", "_blank");
+  if (!w) { alert("Permita pop-ups neste site para gerar o PDF."); return; }
+
+  w.document.write(
+    "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'>" +
+    "<title>" + esc(d.nome || "aluno") + " - Apostila C</title>" +
+    "<style>" +
+    "body{font-family:system-ui,sans-serif;margin:32px;color:#111}" +
+    "h1{font-size:1.5rem;margin-bottom:4px}" +
+    ".info{color:#555;margin-top:0}" +
+    ".q{margin:14px 0;page-break-inside:avoid}" +
+    ".q p{margin:4px 0 0;white-space:pre-wrap}" +
+    "</style></head><body>" + corpo + "</body></html>"
+  );
+  w.document.close();
+  w.onload = () => { w.focus(); w.print(); };
+}
 function desenhar() {
  const f = $("filtro").value.trim().toLowerCase(), L = $("lista");
  L.textContent = "";
